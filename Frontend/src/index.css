@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --page: #faf7f2;
   --surface: #fffefa;
