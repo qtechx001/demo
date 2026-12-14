@@ -13,11 +13,14 @@ export default function PasswordField({
   const [isVisible, setIsVisible] = useState(false)
 
   return (
-    <div className="form-field">
-      <label htmlFor={id}>{label}</label>
-      <div className="password-input-wrap">
+    <div className="grid gap-[7px]">
+      <label className="text-[13px] font-bold text-[#302521]" htmlFor={id}>
+        {label}
+      </label>
+      <div className="relative">
         <input
           autoComplete={autoComplete}
+          className="min-h-[46px] w-full rounded-[9px] border border-[#e9e1d8] bg-white px-[13px] pr-12 text-sm text-[#302521] placeholder:text-[#a69e96] transition focus:border-[#a24f48] focus:outline-none focus:ring-4 focus:ring-[#a24f48]/10"
           id={id}
           minLength={minLength}
           onChange={onChange}
@@ -29,7 +32,7 @@ export default function PasswordField({
         <button
           aria-label={`${isVisible ? 'Hide' : 'Show'} ${label.toLowerCase()}`}
           aria-pressed={isVisible}
-          className="password-toggle"
+          className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-transparent p-0 text-[#82756e] transition hover:text-[#843e39]"
           onClick={() => setIsVisible((visible) => !visible)}
           type="button"
         >
@@ -40,6 +43,7 @@ export default function PasswordField({
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth="1.7"
+            className="h-5 w-5"
             viewBox="0 0 24 24"
           >
             {isVisible ? (
