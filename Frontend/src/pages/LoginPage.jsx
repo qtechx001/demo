@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PasswordField from '../components/PasswordField.jsx'
 
 export default function LoginPage({ onLogin, onSuccess }) {
   const [email, setEmail] = useState('')
@@ -41,18 +42,14 @@ export default function LoginPage({ onLogin, onSuccess }) {
               value={email}
             />
           </div>
-          <div className="form-field">
-            <label htmlFor="login-password">Password</label>
-            <input
-              autoComplete="current-password"
-              id="login-password"
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder="Your password"
-              required
-              type="password"
-              value={password}
-            />
-          </div>
+          <PasswordField
+            autoComplete="current-password"
+            id="login-password"
+            label="Password"
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Your password"
+            value={password}
+          />
           {error && (
             <p className="form-error" role="alert">
               {error}

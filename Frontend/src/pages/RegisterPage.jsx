@@ -1,16 +1,23 @@
 import { useState } from 'react'
+import PasswordField from '../components/PasswordField.jsx'
 
 export default function RegisterPage({ onRegister, onSuccess }) {
   const [username, setUsername] = useState('')
   const [mobileNumber, setMobileNumber] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.')
+      return
+    }
+
     setIsSubmitting(true)
     try {
       const user = await onRegister({
@@ -73,19 +80,23 @@ export default function RegisterPage({ onRegister, onSuccess }) {
               value={email}
             />
           </div>
-          <div className="form-field">
-            <label htmlFor="register-password">Password</label>
-            <input
-              autoComplete="new-password"
-              id="register-password"
-              minLength={8}
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder="At least 8 characters"
-              required
-              type="password"
-              value={password}
-            />
-          </div>
+          <PasswordField
+            autoComplete="new-password"
+            id="register-password"
+            label="Password"
+            minLength={8}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="At least 8 characters"
+            value={password}
+          />
+          <PasswordField
+            autoComplete="new-password"
+            id="register-confirm-password"
+            label="Confirm password"
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            placeholder="Re-enter your password"
+            value={confirmPassword}
+          />
           {error && (
             <p className="form-error" role="alert">
               {error}
